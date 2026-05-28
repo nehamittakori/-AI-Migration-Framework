@@ -1,0 +1,69 @@
+@page "{id:int}"
+@model LegacyEcommerce.Modern.Web.Pages.Products.DetailsModel
+@{
+    ViewData["Title"] = Model.Product?.Name ?? "Product Details";
+}
+
+@if (Model.Product != null)
+{
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-page="/Products/Index">Products</a></li>
+            <li class="breadcrumb-item active">@Model.Product.Name</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-8">
+            <h2>@Model.Product.Name</h2>
+            <p class="lead">@Model.Product.Description</p>
+
+            <table class="table table-bordered w-50">
+                <tr>
+                    <th>Price</th>
+                    <td class="fw-bold text-success">@Model.Product.Price.ToString("C")</td>
+                </tr>
+                <tr>
+                    <th>Category</th>
+                    <td>@(Model.Product.Category?.Name ?? "Uncategorized")</td>
+                </tr>
+                <tr>
+                    <th>Stock</th>
+                    <td>
+                        @if (Model.Product.StockQuantity > 0)
+                        {
+                            <span class="text-success">@Model.Product.StockQuantity in stock</span>
+                        }
+                        else
+                        {
+                            <span class="text-danger">Out of Stock</span>
+                        }
+                    </td>
+                </tr>
+            </table>
+
+            @if (Model.Product.StockQuantity > 0)
+            {
+                @if (User.Identity?.IsAuthenticated ?? false)
+                {
+                    <form method="post">
+                        <input type="hidden" name="id" value="@Model.Product.ProductId" />
+                        <div class="input-group w-25 mb-3">
+                            <input type="number" name="quantity" value="1" min="1" max="@Model.Product.StockQuantity" class="form-control" />
+                            <button type="submit" class="btn btn-primary">Add to Cart</button>
+                        </div>
+                    </form>
+                }
+                else
+                {
+                    <p class="text-muted"><a asp-page="/Account/Login">Login</a> to add this product to your cart.</p>
+                }
+            }
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">Product not found.</div>
+    <a asp-page="/Products/Index" class="btn btn-secondary">Back to Products</a>
+}

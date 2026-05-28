@@ -1,0 +1,50 @@
+@page
+@model LegacyEcommerce.Modern.Web.Pages.Orders.IndexModel
+@{
+    ViewData["Title"] = "Order History";
+}
+
+<h2>Order History</h2>
+
+@if (Model.Orders.Any())
+{
+    @foreach (var order in Model.Orders)
+    {
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between">
+                <span><strong>Order #@order.OrderId</strong> — @order.OrderDate.ToString("MMMM dd, yyyy h:mm tt")</span>
+                <span class="badge bg-success">@order.Status</span>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in order.OrderItems)
+                        {
+                            <tr>
+                                <td>@(item.Product?.Name ?? "Unknown")</td>
+                                <td>@item.Quantity</td>
+                                <td>@item.UnitPrice.ToString("C")</td>
+                                <td>@((item.UnitPrice * item.Quantity).ToString("C"))</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <p class="text-end fw-bold">Order Total: @order.TotalAmount.ToString("C")</p>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="alert alert-info">
+        You haven't placed any orders yet. <a asp-page="/Products/Index">Browse products</a> to get started.
+    </div>
+}

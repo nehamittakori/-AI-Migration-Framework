@@ -1,0 +1,47 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-3">
+        <h1 class="display-5 fw-bold">Welcome to Modern E-Commerce</h1>
+        <p class="col-md-8 fs-4">Your modern .NET 8 storefront — migrated from ASP.NET Web Forms.</p>
+        <a class="btn btn-primary btn-lg" asp-page="/Products/Index">Browse Products</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <h2>Featured Products</h2>
+    </div>
+</div>
+
+@if (Model.FeaturedProducts.Any())
+{
+    <div class="row">
+        @foreach (var product in Model.FeaturedProducts)
+        {
+            <div class="col-sm-6 col-md-3 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <strong>@product.Name</strong>
+                    </div>
+                    <div class="card-body">
+                        <p>@product.Description</p>
+                        <p><strong>@product.Price.ToString("C")</strong></p>
+                        <span class="badge bg-info">@product.Category?.Name</span>
+                    </div>
+                    <div class="card-footer">
+                        <a class="btn btn-outline-primary btn-sm" asp-page="/Products/Details" asp-route-id="@product.ProductId">View Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p class="text-muted">No featured products are available right now.</p>
+}

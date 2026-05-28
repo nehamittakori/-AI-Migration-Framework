@@ -1,0 +1,64 @@
+@page
+@model LegacyEcommerce.Modern.Web.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h2>Products</h2>
+
+<form method="get" class="row mb-4">
+    <div class="col-md-4">
+        <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Search products..." />
+    </div>
+    <div class="col-md-3">
+        <select name="categoryId" class="form-select">
+            <option value="">All Categories</option>
+            @foreach (var category in Model.Categories)
+            {
+                <option value="@category.CategoryId" selected="@(Model.CategoryId == category.CategoryId)">@category.Name</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+@if (Model.Products.Any())
+{
+    <div class="row">
+        @foreach (var product in Model.Products)
+        {
+            <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <strong>@product.Name</strong>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">@product.Description</p>
+                        <p class="fw-bold">@product.Price.ToString("C")</p>
+                        @if (product.Category != null)
+                        {
+                            <span class="badge bg-info">@product.Category.Name</span>
+                        }
+                        @if (product.StockQuantity <= 0)
+                        {
+                            <span class="badge bg-danger">Out of Stock</span>
+                        }
+                        else if (product.StockQuantity < 10)
+                        {
+                            <span class="badge bg-warning text-dark">Low Stock</span>
+                        }
+                    </div>
+                    <div class="card-footer">
+                        <a class="btn btn-outline-primary btn-sm" asp-page="Details" asp-route-id="@product.ProductId">View Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info">No products found matching your criteria.</div>
+}
